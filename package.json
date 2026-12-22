@@ -1,0 +1,98 @@
+{
+  "name": "nginx-caddy-hardener",
+  "displayName": "Nginx & Caddy Hardener",
+  "description": "Zero-dependency security auditor, quick-fix provider, and hardened config generator for Nginx and Caddy.",
+  "version": "1.0.0",
+  "publisher": "MarcosVC",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "nginx",
+    "caddy",
+    "caddyfile",
+    "security",
+    "hardening",
+    "reverse-proxy",
+    "tls",
+    "hsts",
+    "cors",
+    "linter"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/nginx.conf",
+    "workspaceContains:**/*.conf",
+    "workspaceContains:**/Caddyfile",
+    "workspaceContains:**/*.caddyfile",
+    "onCommand:nginxCaddyHardener.generateBasicConfig",
+    "onCommand:nginxCaddyHardener.showSummary"
+  ],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "nginxCaddyHardener.generateBasicConfig",
+        "title": "Nginx & Caddy Hardener: Generate Basic Config"
+      },
+      {
+        "command": "nginxCaddyHardener.showSummary",
+        "title": "Nginx & Caddy Hardener: Show Summary"
+      }
+    ],
+    "configuration": {
+      "title": "Nginx & Caddy Hardener",
+      "properties": {
+        "nginxCaddyHardener.rules.NH001": {
+          "type": "boolean",
+          "default": true,
+          "description": "NH001 (Warning): Detect missing 'server_tokens off;' in Nginx configurations."
+        },
+        "nginxCaddyHardener.rules.NH002": {
+          "type": "boolean",
+          "default": true,
+          "description": "NH002 (Warning): Detect missing baseline security headers (X-Content-Type-Options, X-Frame-Options, Referrer-Policy)."
+        },
+        "nginxCaddyHardener.rules.NH003": {
+          "type": "boolean",
+          "default": true,
+          "description": "NH003 (Warning): Detect missing Strict-Transport-Security (HSTS) header on SSL/TLS or HTTPS configurations."
+        },
+        "nginxCaddyHardener.rules.NH004": {
+          "type": "boolean",
+          "default": true,
+          "description": "NH004 (Info): Detect proxy_pass without rate limiting (limit_req) in Nginx configurations."
+        },
+        "nginxCaddyHardener.rules.NH005": {
+          "type": "boolean",
+          "default": true,
+          "description": "NH005 (Error): Detect wildcard CORS (Access-Control-Allow-Origin *) combined with Access-Control-Allow-Credentials true."
+        },
+        "nginxCaddyHardener.rules.NH006": {
+          "type": "boolean",
+          "default": true,
+          "description": "NH006 (Info): Detect weak TLS protocols (TLSv1 or TLSv1.1) in Nginx ssl_protocols."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/**/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Marcos-VC/nginx-caddy-hardener.git"
+  }
+}
